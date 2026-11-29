@@ -17,16 +17,16 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 @keyframes fp-draw{to{stroke-dashoffset:0}}
 @keyframes fp-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes fp-fade{from{opacity:0}to{opacity:1}}
-.fp-slide{display:inline-block;animation:fp-slide .9s cubic-bezier(.2,.7,.1,1) both}
-.fp-rise{animation:fp-rise .9s cubic-bezier(.2,.7,.1,1) both}
-.fp-fade{animation:fp-fade 1.2s ease both}
+.fp-slide{display:inline-block;animation:fp-slide .6s cubic-bezier(.2,.7,.1,1) both}
+.fp-rise{animation:fp-rise .6s cubic-bezier(.2,.7,.1,1) both}
+.fp-fade{animation:fp-fade .6s ease both}
 .fp-draw > *{stroke-dasharray:1;stroke-dashoffset:1;animation:fp-draw 1.6s cubic-bezier(.6,0,.2,1) forwards}
 .fp-draw > *:nth-child(2){animation-delay:.25s}
 .fp-draw > *:nth-child(3){animation-delay:.45s}
 .fp-draw > *:nth-child(4){animation-delay:.6s}
 .fp-draw > *:nth-child(5){animation-delay:.75s}
 .fp-draw > *:nth-child(6){animation-delay:.9s}
-.fp-bar{transform-origin:left center;animation:fp-grow .7s cubic-bezier(.2,.7,.1,1) both}
+.fp-bar{transform-origin:left center;animation:fp-grow .45s cubic-bezier(.2,.7,.1,1) both}
 .fp-dot{transition:transform .3s ease, background-color .3s ease}
 .fp-step:hover .fp-dot{transform:scale(1.18)}
 @media (prefers-reduced-motion: reduce){
@@ -117,16 +117,16 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h1 style="margin: 0; padding-left: 8px; overflow: hidden; font-size: clamp(72px, 11vw, 168px); line-height: 1; font-weight: 700; letter-spacing: -0.05em"><span class="fp-slide">01 Wood</span></h1>
 <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 14px">
-<span lang="zh" class="fp-rise" style="animation-delay: .2s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">震</span>
+<span lang="zh" class="fp-rise" style="animation-delay: .12s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">震</span>
 <div role="img" aria-label="Zhen trigram, thunder: one solid line below two broken lines" style="display: flex; flex-direction: column; gap: 8px">
 
 
-<div class="fp-bar" style="animation-delay: 0.65s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.4s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
 
-<div class="fp-bar" style="animation-delay: 0.50s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.3s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
-<div class="fp-bar" style="animation-delay: 0.35s; width: 66px; height: 10px; background-color: #111111"></div>
+<div class="fp-bar" style="animation-delay: 0.22s; width: 66px; height: 10px; background-color: #111111"></div>
 
 
 </div>
@@ -135,7 +135,7 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 
 <main style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: flex-start">
-<img class="fp-fade" src="assets/phase-wood.webp" alt="A sprout with two leaves growing from the ground" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1">
+<video class="fp-fade fp-vid" data-k="wood" src="assets/phase-wood.mp4" poster="assets/phase-wood-end.jpg" muted playsinline preload="auto" aria-label="A sprout with two leaves growing from the ground" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1"></video>
 
 
 
@@ -144,12 +144,12 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 
 <div style="flex: 999 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: end; gap: 40px 80px">
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Growth</h2>
-<p class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Wood evokes the energy of new growth, reaching toward light with openness and possibility. To me, it represents a beginning, still undefined and free to grow.</p>
+<h2 class="fp-rise" style="animation-delay: .15s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Growth</h2>
+<p class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Wood evokes the energy of new growth, reaching toward light with openness and possibility. To me, it represents a beginning, still undefined and free to grow.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Problem & Curiosity</h2>
-<p class="fp-rise" style="animation-delay: .55s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">My design process begins with curiosity. I observe, listen, and ask questions to understand people’s needs, finding clues in small details that reveal a meaningful design challenge.</p>
+<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Problem & Curiosity</h2>
+<p class="fp-rise" style="animation-delay: .35s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">My design process begins with curiosity. I observe, listen, and ask questions to understand people’s needs, finding clues in small details that reveal a meaningful design challenge.</p>
 </div>
 </div>
 </main>
@@ -163,16 +163,16 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h1 style="margin: 0; padding-left: 8px; overflow: hidden; font-size: clamp(72px, 11vw, 168px); line-height: 1; font-weight: 700; letter-spacing: -0.05em"><span class="fp-slide">02 Fire</span></h1>
 <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 14px">
-<span lang="zh" class="fp-rise" style="animation-delay: .2s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">离</span>
+<span lang="zh" class="fp-rise" style="animation-delay: .12s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">离</span>
 <div role="img" aria-label="Li trigram, fire: a broken line between two solid lines" style="display: flex; flex-direction: column; gap: 8px">
 
-<div class="fp-bar" style="animation-delay: 0.65s; width: 66px; height: 10px; background-color: #111111"></div>
+<div class="fp-bar" style="animation-delay: 0.4s; width: 66px; height: 10px; background-color: #111111"></div>
 
 
 
-<div class="fp-bar" style="animation-delay: 0.50s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.3s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
-<div class="fp-bar" style="animation-delay: 0.35s; width: 66px; height: 10px; background-color: #111111"></div>
+<div class="fp-bar" style="animation-delay: 0.22s; width: 66px; height: 10px; background-color: #111111"></div>
 
 
 </div>
@@ -182,7 +182,7 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 <main style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: flex-start">
 
-<img class="fp-fade" src="assets/phase-fire.webp" alt="A red flame burns around the sprout as it grows into a young tree" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1">
+<video class="fp-fade fp-vid" data-k="fire" src="assets/phase-fire.mp4" poster="assets/phase-fire-end.jpg" muted playsinline preload="auto" aria-label="A red flame burns around the sprout as it grows into a young tree" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1"></video>
 
 
 
@@ -190,12 +190,12 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 
 <div style="flex: 999 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: end; gap: 40px 80px">
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Expansion</h2>
-<p class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Fire evokes the energy of summer, rising and spreading outward, bringing light and warmth to everything it touches. To me, it represents expansion, an idea opening up to the world.</p>
+<h2 class="fp-rise" style="animation-delay: .15s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Expansion</h2>
+<p class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Fire evokes the energy of summer, rising and spreading outward, bringing light and warmth to everything it touches. To me, it represents expansion, an idea opening up to the world.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Research & Understanding</h2>
-<p class="fp-rise" style="animation-delay: .55s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Once I find a challenge, I widen my view. Through interviews and secondary research, I try to see the whole picture, letting people’s stories and unexpected findings shape my understanding.</p>
+<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Research & Understanding</h2>
+<p class="fp-rise" style="animation-delay: .35s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Once I find a challenge, I widen my view. Through interviews and secondary research, I try to see the whole picture, letting people’s stories and unexpected findings shape my understanding.</p>
 </div>
 </div>
 </main>
@@ -209,17 +209,17 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h1 style="margin: 0; padding-left: 8px; overflow: hidden; font-size: clamp(72px, 11vw, 168px); line-height: 1; font-weight: 700; letter-spacing: -0.05em"><span class="fp-slide">03 Earth</span></h1>
 <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 14px">
-<span lang="zh" class="fp-rise" style="animation-delay: .2s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">坤</span>
+<span lang="zh" class="fp-rise" style="animation-delay: .12s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">坤</span>
 <div role="img" aria-label="Kun trigram, earth: three broken lines" style="display: flex; flex-direction: column; gap: 8px">
 
 
-<div class="fp-bar" style="animation-delay: 0.65s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.4s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
 
-<div class="fp-bar" style="animation-delay: 0.50s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.3s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
 
-<div class="fp-bar" style="animation-delay: 0.35s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.22s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
 </div>
 </div>
@@ -229,19 +229,19 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 <div style="flex: 1 1 340px; min-width: 0; display: flex; justify-content: flex-start">
 
 
-<img class="fp-fade" src="assets/phase-earth.webp" alt="The young tree thickens and sends roots down into the earth" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1">
+<video class="fp-fade fp-vid" data-k="earth" src="assets/phase-earth.mp4" poster="assets/phase-earth-end.jpg" muted playsinline preload="auto" aria-label="The young tree thickens and sends roots down into the earth" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1"></video>
 
 
 </div>
 
 <div style="flex: 999 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: end; gap: 40px 80px">
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Transformation</h2>
-<p class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Earth sits at the center, holding and nourishing everything around it. It is where change quietly happens. To me, it represents transformation, turning what is gathered into something new.</p>
+<h2 class="fp-rise" style="animation-delay: .15s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Transformation</h2>
+<p class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Earth sits at the center, holding and nourishing everything around it. It is where change quietly happens. To me, it represents transformation, turning what is gathered into something new.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Insight & Possibility</h2>
-<p class="fp-rise" style="animation-delay: .55s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">I turn research into insight. Using How Might We and What If questions, I reframe problems as opportunities and let possibilities multiply before choosing a direction.</p>
+<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Insight & Possibility</h2>
+<p class="fp-rise" style="animation-delay: .35s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">I turn research into insight. Using How Might We and What If questions, I reframe problems as opportunities and let possibilities multiply before choosing a direction.</p>
 </div>
 </div>
 </main>
@@ -255,16 +255,16 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h1 style="margin: 0; padding-left: 8px; overflow: hidden; font-size: clamp(72px, 11vw, 168px); line-height: 1; font-weight: 700; letter-spacing: -0.05em"><span class="fp-slide">04 Metal</span></h1>
 <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 14px">
-<span lang="zh" class="fp-rise" style="animation-delay: .2s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">兑</span>
+<span lang="zh" class="fp-rise" style="animation-delay: .12s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">兑</span>
 <div role="img" aria-label="Dui trigram, lake: two solid lines below one broken line" style="display: flex; flex-direction: column; gap: 8px">
 
 
-<div class="fp-bar" style="animation-delay: 0.65s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.4s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
-<div class="fp-bar" style="animation-delay: 0.50s; width: 66px; height: 10px; background-color: #111111"></div>
+<div class="fp-bar" style="animation-delay: 0.3s; width: 66px; height: 10px; background-color: #111111"></div>
 
 
-<div class="fp-bar" style="animation-delay: 0.35s; width: 66px; height: 10px; background-color: #111111"></div>
+<div class="fp-bar" style="animation-delay: 0.22s; width: 66px; height: 10px; background-color: #111111"></div>
 
 
 </div>
@@ -276,18 +276,18 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 
 
 
-<img class="fp-fade" src="assets/phase-metal.webp" alt="Flowers bloom across the branches of the grown tree" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1">
+<video class="fp-fade fp-vid" data-k="metal" src="assets/phase-metal.mp4" poster="assets/phase-metal-end.jpg" muted playsinline preload="auto" aria-label="Flowers bloom across the branches of the grown tree" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1"></video>
 
 </div>
 
 <div style="flex: 999 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: end; gap: 40px 80px">
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Refinement</h2>
-<p class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Metal evokes the clarity of autumn, when the harvest is gathered and what is not needed falls away. To me, it represents refinement, shaping something precise and strong.</p>
+<h2 class="fp-rise" style="animation-delay: .15s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Refinement</h2>
+<p class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Metal evokes the clarity of autumn, when the harvest is gathered and what is not needed falls away. To me, it represents refinement, shaping something precise and strong.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Focus & Prototype</h2>
-<p class="fp-rise" style="animation-delay: .55s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">I converge on one solution and give it form. Through prototyping, I cut away what is unnecessary, so the idea that remains is clear and can stand on its own.</p>
+<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Focus & Prototype</h2>
+<p class="fp-rise" style="animation-delay: .35s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">I converge on one solution and give it form. Through prototyping, I cut away what is unnecessary, so the idea that remains is clear and can stand on its own.</p>
 </div>
 </div>
 </main>
@@ -301,17 +301,17 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h1 style="margin: 0; padding-left: 8px; overflow: hidden; font-size: clamp(72px, 11vw, 168px); line-height: 1; font-weight: 700; letter-spacing: -0.05em"><span class="fp-slide">05 Water</span></h1>
 <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 14px">
-<span lang="zh" class="fp-rise" style="animation-delay: .2s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">坎</span>
+<span lang="zh" class="fp-rise" style="animation-delay: .12s; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 52px; font-weight: 700; line-height: 1">坎</span>
 <div role="img" aria-label="Kan trigram, water: a solid line between two broken lines" style="display: flex; flex-direction: column; gap: 8px">
 
 
-<div class="fp-bar" style="animation-delay: 0.65s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.4s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
-<div class="fp-bar" style="animation-delay: 0.50s; width: 66px; height: 10px; background-color: #111111"></div>
+<div class="fp-bar" style="animation-delay: 0.3s; width: 66px; height: 10px; background-color: #111111"></div>
 
 
 
-<div class="fp-bar" style="animation-delay: 0.35s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
+<div class="fp-bar" style="animation-delay: 0.22s; width: 66px; height: 10px; display: flex; justify-content: space-between"><div style="width: 28px; height: 10px; background-color: #111111"></div><div style="width: 28px; height: 10px; background-color: #111111"></div></div>
 
 </div>
 </div>
@@ -323,17 +323,17 @@ button:focus-visible{outline:2px solid #111;outline-offset:4px}
 
 
 
-<img class="fp-fade" src="assets/phase-water.webp" alt="A blue drop of water falls and the tree bears orange fruit" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1">
+<video class="fp-fade fp-vid" data-k="water" src="assets/phase-water.mp4" poster="assets/phase-water-end.jpg" muted playsinline preload="auto" aria-label="A blue drop of water falls and the tree bears orange fruit" width="640" height="640" style="display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 1 / 1"></video>
 </div>
 
 <div style="flex: 999 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: end; gap: 40px 80px">
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Reflection</h2>
-<p class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Water evokes the stillness of winter, flowing downward and settling deep, keeping what the year has given. To me, it represents reflection, the quiet before something begins again.</p>
+<h2 class="fp-rise" style="animation-delay: .15s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Reflection</h2>
+<p class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">Water evokes the stillness of winter, flowing downward and settling deep, keeping what the year has given. To me, it represents reflection, the quiet before something begins again.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
-<h2 class="fp-rise" style="animation-delay: .4s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Testing & Iteration</h2>
-<p class="fp-rise" style="animation-delay: .55s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">I test my ideas with people, gather feedback, and reflect on what I learn. Each insight becomes the seed of a new question, and the cycle returns to wood.</p>
+<h2 class="fp-rise" style="animation-delay: .25s; margin: 0; font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.03em">Testing & Iteration</h2>
+<p class="fp-rise" style="animation-delay: .35s; margin: 0; font-size: 17px; line-height: 1.28; font-weight: 300; color: #1A1A1A; max-width: 320px">I test my ideas with people, gather feedback, and reflect on what I learn. Each insight becomes the seed of a new question, and the cycle returns to wood.</p>
 </div>
 </div>
 </main>

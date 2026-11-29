@@ -1,18 +1,53 @@
 (function () {
-  // Five phases switching
+  // Five phases: play each drawing, then move on to the next phase
   var steps = Array.prototype.slice.call(document.querySelectorAll('.fp-step'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.fp-panel'));
   var progress = document.getElementById('fp-progress');
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var current = 0, inView = false, holdTimer = null, HOLD = 1200;
+  function vidOf(i) { return panels[i] ? panels[i].querySelector('video') : null; }
+  function playCurrent() {
+    var v = vidOf(current);
+    if (!v || reduce || !inView) return;
+    try { v.currentTime = 0; } catch (e) {}
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
   function pick(i) {
-    panels.forEach(function (p, k) { p.hidden = k !== i; });
+    clearTimeout(holdTimer);
+    current = i;
+    panels.forEach(function (p, k) {
+      p.hidden = k !== i;
+      var v = p.querySelector('video');
+      if (v && k !== i) { v.pause(); }
+    });
     steps.forEach(function (b, k) {
       b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
       var dot = b.querySelector('.fp-dot');
       if (dot) dot.style.backgroundColor = k === i ? '#FFFFFF' : '#111111';
     });
     if (progress) progress.style.width = (i * 25) + '%';
+    playCurrent();
   }
+  panels.forEach(function (p, k) {
+    var v = p.querySelector('video');
+    if (!v) return;
+    v.removeAttribute('poster');
+    if (reduce) { v.setAttribute('poster', v.getAttribute('src').replace('.mp4', '-end.jpg')); return; }
+    v.addEventListener('ended', function () {
+      if (k !== current) return;
+      holdTimer = setTimeout(function () { if (inView) pick((current + 1) % panels.length); }, HOLD);
+    });
+  });
   steps.forEach(function (b, k) { b.addEventListener('click', function () { pick(k); }); });
+  var section = document.getElementById('five-phases') || (panels[0] && panels[0].parentNode);
+  if (section && window.IntersectionObserver) {
+    new IntersectionObserver(function (es) {
+      var was = inView; inView = es[0].isIntersecting;
+      if (inView && !was) playCurrent();
+      if (!inView) { clearTimeout(holdTimer); var v = vidOf(current); if (v) v.pause(); }
+    }, { threshold: 0.35 }).observe(section);
+  } else { inView = true; playCurrent(); }
 
   // Shader opening
   var c = document.getElementById('gl');
@@ -52,8 +87,6 @@
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
   var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var uRes = gl.getUniformLocation(pr, 'u_res'), uT = gl.getUniformLocation(pr, 'u_t'), uIa = gl.getUniformLocation(pr, 'u_ia');
-  var reduce = false;
-  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var heroVisible = true;
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; }).observe(c);
   var img = new Image();
