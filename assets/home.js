@@ -64,6 +64,7 @@
     'precision mediump float;',
     'uniform sampler2D u_tex; uniform vec2 u_res; uniform float u_t; uniform float u_ia;',
     'uniform vec2 u_mouse; uniform float u_str;',
+    'uniform sampler2D u_tex2; uniform sampler2D u_mask; uniform float u_ia2; uniform float u_has2;',
     'float m(float x){ return 1.0 - abs(mod(x, 2.0) - 1.0); }',
     'void main(){',
     '  vec2 uv = gl_FragCoord.xy / u_res;',
@@ -77,7 +78,11 @@
     '  p += vec2(-d.y, d.x) * 0.6 * u_str * fall;',
     '  p *= 1.15;',
     '  vec2 q = p / vec2(u_ia, 1.0) + 0.5;',
-    '  gl_FragColor = texture2D(u_tex, vec2(m(q.x), m(q.y)));',
+    '  vec4 base = texture2D(u_tex, vec2(m(q.x), m(q.y)));',
+    '  vec2 q2 = p / vec2(u_ia2, 1.0) + 0.5;',
+    '  vec4 col = texture2D(u_tex2, vec2(m(q2.x), m(q2.y)));',
+    '  float k = u_has2 * texture2D(u_mask, uv).r;',
+    '  gl_FragColor = mix(base, col, smoothstep(0.05, 0.6, k));',
     '}'
   ].join('\n');
   function mk(type, s) {
@@ -94,6 +99,52 @@
   var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var uRes = gl.getUniformLocation(pr, 'u_res'), uT = gl.getUniformLocation(pr, 'u_t'), uIa = gl.getUniformLocation(pr, 'u_ia');
   var uMouse = gl.getUniformLocation(pr, 'u_mouse'), uStr = gl.getUniformLocation(pr, 'u_str');
+  var uIa2 = gl.getUniformLocation(pr, 'u_ia2'), uHas2 = gl.getUniformLocation(pr, 'u_has2');
+  gl.uniform1i(gl.getUniformLocation(pr, 'u_tex'), 0);
+  gl.uniform1i(gl.getUniformLocation(pr, 'u_tex2'), 1);
+  gl.uniform1i(gl.getUniformLocation(pr, 'u_mask'), 2);
+  gl.uniform1f(uHas2, 0);
+  function mkTex(unit) {
+    var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  }
+  // reveal mask: soft brush strokes that fade quickly
+  var mask = document.createElement('canvas'); mask.width = 256; mask.height = 160;
+  var mctx = mask.getContext('2d'); mctx.fillStyle = '#000'; mctx.fillRect(0, 0, mask.width, mask.height);
+  var maskTex = mkTex(2), maskLife = 0, maskDirty = true;
+  function uploadMask() {
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, maskTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  }
+  function paint(fx, fy) {
+    var x = fx * mask.width, y = fy * mask.height, r = mask.height * 0.16;
+    var g = mctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    mctx.globalCompositeOperation = 'lighter'; mctx.fillStyle = g;
+    mctx.beginPath(); mctx.arc(x, y, r, 0, Math.PI * 2); mctx.fill();
+    mctx.globalCompositeOperation = 'source-over';
+    maskLife = 90; maskDirty = true;
+  }
+  function fadeMask() {
+    if (maskLife <= 0) return;
+    mctx.globalCompositeOperation = 'source-over'; mctx.fillStyle = 'rgba(0,0,0,0.09)';
+    mctx.fillRect(0, 0, mask.width, mask.height);
+    maskLife--; maskDirty = true;
+    if (maskLife === 0) { mctx.fillStyle = '#000'; mctx.fillRect(0, 0, mask.width, mask.height); }
+  }
+  uploadMask();
+  var img2 = new Image();
+  img2.onload = function () {
+    mkTex(1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img2);
+    gl.uniform1f(uIa2, img2.width / img2.height); gl.uniform1f(uHas2, 1);
+  };
+  img2.src = 'assets/face-color.jpg';
   var mouse = { x: 0, y: 0 }, last = null, strength = 0, target = 0, running = false, start = performance.now();
   function draw() {
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -104,24 +155,21 @@
     gl.uniform1f(uT, (performance.now() - start) / 1000);
     gl.uniform2f(uMouse, mouse.x, mouse.y);
     gl.uniform1f(uStr, strength);
+    if (maskDirty) { uploadMask(); maskDirty = false; }
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
   function loop() {
     strength += (target - strength) * 0.18;
     target *= 0.92;
+    fadeMask();
     draw();
-    if (strength > 0.002 || target > 0.002) requestAnimationFrame(loop);
+    if (strength > 0.002 || target > 0.002 || maskLife > 0) requestAnimationFrame(loop);
     else { strength = 0; target = 0; draw(); running = false; }
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(loop); } }
   var img = new Image();
   img.onload = function () {
-    var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    mkTex(0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     gl.uniform1f(uIa, img.width / img.height);
     draw();
     c.style.opacity = '1';
@@ -139,6 +187,7 @@
         target = Math.min(1, target + dist / 140);
       }
       last = { x: e.clientX, y: e.clientY };
+      paint((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
       kick();
     });
     hero.addEventListener('pointerleave', function () { last = null; });
