@@ -74,8 +74,6 @@
     '  float r = length(d);',
     '  float fall = exp(-r * r / 0.035);',
     '  float wave = sin(r * 34.0 - u_t * 7.0);',
-    '  p += (d / (r + 0.0001)) * wave * 0.03 * u_str * fall;',
-    '  p += vec2(-d.y, d.x) * 0.6 * u_str * fall;',
     '  p *= 1.15;',
     '  vec2 q = p / vec2(u_ia, 1.0) + 0.5;',
     '  vec4 base = texture2D(u_tex, vec2(m(q.x), m(q.y)));',
