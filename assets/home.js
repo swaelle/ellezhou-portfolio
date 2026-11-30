@@ -5,11 +5,12 @@
   var progress = document.getElementById('fp-progress');
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  var current = 0, inView = false, holdTimer = null, HOLD = 1200;
+  var current = 0, inView = false, holdTimer = null, HOLD = 1500, MIN_STAY = 10000, startedAt = 0;
   function vidOf(i) { return panels[i] ? panels[i].querySelector('video') : null; }
   function playCurrent() {
     var v = vidOf(current);
     if (!v || reduce || !inView) return;
+    startedAt = Date.now();
     try { v.currentTime = 0; } catch (e) {}
     var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
   }
@@ -36,7 +37,8 @@
     if (reduce) { v.setAttribute('poster', v.getAttribute('src').replace('.mp4', '-end.jpg')); return; }
     v.addEventListener('ended', function () {
       if (k !== current) return;
-      holdTimer = setTimeout(function () { if (inView) pick((current + 1) % panels.length); }, HOLD);
+      var wait = Math.max(HOLD, MIN_STAY - (Date.now() - startedAt));
+      holdTimer = setTimeout(function () { if (inView) pick((current + 1) % panels.length); }, wait);
     });
   });
   steps.forEach(function (b, k) { b.addEventListener('click', function () { pick(k); }); });
