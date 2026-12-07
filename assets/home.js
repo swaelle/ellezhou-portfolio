@@ -74,7 +74,7 @@
     '  float r = length(d);',
     '  float fall = exp(-r * r / 0.035);',
     '  float wave = sin(r * 34.0 - u_t * 7.0);',
-    '  p *= 1.15;',
+    '  p *= u_res.x < u_res.y ? 0.98 : 1.15;',
     '  vec2 q = p / vec2(u_ia, 1.0) + 0.5;',
     '  vec4 base = texture2D(u_tex, vec2(m(q.x), m(q.y)));',
     '  vec2 q2 = p / vec2(u_ia2, 1.0) + 0.5;',
@@ -172,6 +172,7 @@
     draw();
     c.style.opacity = '1';
     window.addEventListener('resize', function () { if (!running) draw(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (!running) draw(); }).observe(c);
     var reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     if (reduce || !hero) return;
@@ -189,6 +190,15 @@
       kick();
     });
     hero.addEventListener('pointerleave', function () { last = null; });
+    // touch: let a finger reveal the color as it swipes, without blocking scroll
+    function touchPaint(e) {
+      var r = c.getBoundingClientRect(), t0 = e.touches && e.touches[0];
+      if (!t0 || !r.width || !r.height) return;
+      paint((t0.clientX - r.left) / r.width, (t0.clientY - r.top) / r.height);
+      kick();
+    }
+    hero.addEventListener('touchstart', touchPaint, { passive: true });
+    hero.addEventListener('touchmove', touchPaint, { passive: true });
   };
   img.src = src.getAttribute('src');
 })();
