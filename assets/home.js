@@ -66,6 +66,10 @@
     'uniform vec2 u_mouse; uniform float u_str;',
     'uniform sampler2D u_tex2; uniform sampler2D u_mask; uniform float u_ia2; uniform float u_has2;',
     'float m(float x){ return 1.0 - abs(mod(x, 2.0) - 1.0); }',
+    'float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    'float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
+    '  return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }',
+    'float fbm(vec2 p){ return 0.55 * n(p) + 0.3 * n(p * 2.1 + 3.7) + 0.15 * n(p * 4.3 + 8.1); }',
     'void main(){',
     '  vec2 uv = gl_FragCoord.xy / u_res;',
     '  vec2 p = (uv - 0.5) * vec2(u_res.x / u_res.y, 1.0);',
@@ -79,8 +83,12 @@
     '  vec4 base = texture2D(u_tex, vec2(m(q.x), m(q.y)));',
     '  vec2 q2 = p / vec2(u_ia2, 1.0) + 0.5;',
     '  vec4 col = texture2D(u_tex2, vec2(m(q2.x), m(q2.y)));',
-    '  float k = u_has2 * texture2D(u_mask, uv).r;',
-    '  gl_FragColor = mix(base, col, smoothstep(0.05, 0.6, k));',
+    '  vec2 a = uv * vec2(u_res.x / u_res.y, 1.0);',
+    '  vec2 warp = vec2(fbm(a * 3.0 + vec2(u_t * 0.35, -u_t * 0.25)), fbm(a * 3.0 + vec2(-u_t * 0.3, u_t * 0.4) + 5.2)) - 0.5;',
+    '  float k = texture2D(u_mask, uv + warp * 0.075).r;',
+    '  float edge = fbm(a * 5.0 + vec2(u_t * 0.3, u_t * 0.7)) - 0.5;',
+    '  float rev = u_has2 * smoothstep(0.30, 0.36, k + edge * 0.42);',
+    '  gl_FragColor = mix(base, col, rev);',
     '}'
   ].join('\n');
   function mk(type, s) {
@@ -120,18 +128,30 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
   }
-  function paint(fx, fy) {
-    var x = fx * mask.width, y = fy * mask.height, r = mask.height * 0.16;
+  var lastPaint = null;
+  function dab(x, y, r) {
     var g = mctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    mctx.globalCompositeOperation = 'lighter'; mctx.fillStyle = g;
-    mctx.beginPath(); mctx.arc(x, y, r, 0, Math.PI * 2); mctx.fill();
+    g.addColorStop(0, 'rgba(255,255,255,0.7)'); g.addColorStop(0.6, 'rgba(255,255,255,0.3)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    mctx.fillStyle = g; mctx.beginPath(); mctx.arc(x, y, r, 0, Math.PI * 2); mctx.fill();
+  }
+  // a continuous, speed-sensitive stroke: faster moves draw a thinner, longer trail
+  function paint(fx, fy) {
+    var x = fx * mask.width, y = fy * mask.height, now = performance.now();
+    var base = mask.height * 0.13;
+    mctx.globalCompositeOperation = 'lighter';
+    if (lastPaint && now - lastPaint.t < 120) {
+      var dx = x - lastPaint.x, dy = y - lastPaint.y, d = Math.hypot(dx, dy);
+      var r = base * Math.max(0.55, 1.15 - d / (mask.height * 0.35));
+      var steps = Math.min(24, Math.ceil(d / (r * 0.35)));
+      for (var i = 1; i <= steps; i++) dab(lastPaint.x + dx * i / steps, lastPaint.y + dy * i / steps, r);
+    } else { dab(x, y, base); }
     mctx.globalCompositeOperation = 'source-over';
-    maskLife = 90; maskDirty = true;
+    lastPaint = { x: x, y: y, t: now };
+    maskLife = 110; maskDirty = true;
   }
   function fadeMask() {
     if (maskLife <= 0) return;
-    mctx.globalCompositeOperation = 'source-over'; mctx.fillStyle = 'rgba(0,0,0,0.09)';
+    mctx.globalCompositeOperation = 'source-over'; mctx.fillStyle = 'rgba(0,0,0,0.04)';
     mctx.fillRect(0, 0, mask.width, mask.height);
     maskLife--; maskDirty = true;
     if (maskLife === 0) { mctx.fillStyle = '#000'; mctx.fillRect(0, 0, mask.width, mask.height); }
